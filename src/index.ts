@@ -5,6 +5,7 @@ import { handleMessage, parseErrorResult, type McpHttpResult } from "./mcp";
 import { buildServerSpec } from "./tools";
 import { LANDING_HTML, LLMS_TXT } from "./landing";
 import { NARRATIVE } from "./narrative";
+import { iconResponse } from "./icons";
 
 const VERSION = "1.0.0";
 const SPEC = buildServerSpec(VERSION);
@@ -72,6 +73,9 @@ export default {
       if (request.method !== "GET") {
         return withCors(text("Method Not Allowed", "text/plain", 405));
       }
+
+      const icon = iconResponse(url.pathname);
+      if (icon !== null) return withCors(icon);
 
       switch (url.pathname) {
         case "/":
