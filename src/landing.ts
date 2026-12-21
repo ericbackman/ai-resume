@@ -3,7 +3,7 @@
 // drift. Client JS builds DOM via createElement/textContent only — no
 // innerHTML with dynamic content, matching the workspace house rule.
 
-import { PROFILE, META, PROJECTS, WORKSPACE, FEATURED_VIDEOS, TIMELINE, TIMELINE_INTRO, CHANNEL, type Project } from "./resume-data";
+import { PROFILE, META, PROJECTS, WORKSPACE, FEATURED_VIDEOS, TIMELINE, TIMELINE_DAYS, TIMELINE_INTRO, CHANNEL, type Project } from "./resume-data";
 import { buildServerSpec, shortDate } from "./tools";
 import { theme, type ThemeName } from "./tokens";
 
@@ -97,15 +97,15 @@ const SPEC = buildServerSpec("0.0.0");
 
 // ---- server-rendered fragments -------------------------------------------
 
-// Verified against the workspace on 2026-08-10, same pass as resume-data.ts.
+// Verified against the workspace on 2026-12-20, same pass as resume-data.ts.
 // Keep these in step with WORKSPACE.stats — they are the short form of it.
 const STAT_TILES: Array<{ value: string; label: string }> = [
-  { value: "50", label: "repos with real history (of 79 on disk)" },
-  { value: "2,048", label: "commits in 2026" },
-  { value: "587", label: "logged agent sessions" },
-  { value: "45", label: "hostnames on the estate" },
+  { value: "66", label: "repos with real history (of 102 on disk)" },
+  { value: "3,821", label: "commits in 2026" },
+  { value: "1,082", label: "logged agent sessions" },
+  { value: "54", label: "hostnames on the estate" },
   { value: "4", label: "MCP servers built" },
-  { value: "49", label: "operational playbooks" },
+  { value: "60", label: "operational playbooks" },
 ];
 
 const statTilesHtml = STAT_TILES.map(
@@ -296,7 +296,8 @@ const THEME_SWATCHES = COTTAGE_THEMES.map((t) => {
 const TL_X0 = 150;
 const TL_X1 = 960;
 const TL_EPOCH = Date.UTC(2026, 1, 1); // Feb 1, 2026
-const TL_SPAN_DAYS = 212; // Feb 1 -> Sep 1
+const TL_CHAR_PX = 7.3; // JetBrains Mono at 12px, measured wide on purpose
+const TL_SPAN_DAYS = 334; // Feb 1 2026 -> Jan 1 2027
 
 function tlX(iso: string): number {
   const [y, m, d] = iso.split("-").map(Number);
@@ -305,17 +306,18 @@ function tlX(iso: string): number {
 }
 
 function buildTimelineSvg(): string {
-  const laneTop = 110;
-  const pitch = 96;
+  const laneTop = 118;
+  const pitch = 116; // room for five label rows per track without touching the next track
   const bottom = laneTop + (TIMELINE.length - 1) * pitch + 44;
   const height = bottom + 20;
   const parts: string[] = [];
   parts.push(
-    `<svg viewBox="0 0 1000 ${height}" role="img" aria-label="Seven-track timeline, February to August 2026" style="min-width:920px;display:block;width:100%">`,
+    `<svg viewBox="0 0 1000 ${height}" role="img" aria-label="Seven-track timeline, February to December 2026" style="min-width:920px;display:block;width:100%">`,
   );
-  for (let m = 1; m <= 8; m++) {
-    const x = tlX(`2026-0${m + 1}-01`);
-    const label = ["Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep"][m - 1];
+  const TL_MONTHS = ["Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan"];
+  for (let m = 0; m < TL_MONTHS.length; m++) {
+    const x = m === 11 ? tlX("2027-01-01") : tlX(`2026-${String(m + 2).padStart(2, "0")}-01`);
+    const label = TL_MONTHS[m];
     parts.push(
       `<line x1="${x}" y1="72" x2="${x}" y2="${bottom}" stroke="var(--bd-line)" stroke-width="1" stroke-dasharray="2,5"/>`,
       `<text x="${x}" y="58" font-size="12" fill="var(--bd-ink-2)" text-anchor="middle">${label}</text>`,
@@ -330,16 +332,28 @@ function buildTimelineSvg(): string {
       `<text x="10" y="${y + 4}" font-size="14" font-weight="700" fill="${labelColor}">${escapeHtml(track.name)}</text>`,
       `<line x1="${TL_X0}" y1="${y}" x2="${TL_X1}" y2="${y}" stroke="${color}" stroke-width="1" opacity="0.5"/>`,
     );
-    for (const e of track.events) {
+    // Labels are placed by measurement, not by hand: each goes on the first of
+    // five rows where it overlaps nothing already placed on this track. The
+    // data's row/anchor hints were tuned for a 7-month axis and collide on 11.
+    const rows: Array<{ dy: number; taken: Array<[number, number]> }> = [
+      { dy: -16, taken: [] }, { dy: 24, taken: [] }, { dy: 40, taken: [] }, { dy: -32, taken: [] }, { dy: 56, taken: [] },
+    ];
+    for (const e of [...track.events].sort((a, b) => a.date.localeCompare(b.date))) {
       const x = tlX(e.date);
-      const labelY = e.row === "above" ? y - 16 : e.row === "below" ? y + 24 : y + 40;
-      const anchor = e.anchor === "end" ? `x="${TL_X1}" text-anchor="end"` : `x="${x}" text-anchor="middle"`;
+      const text = `${e.label} · ${shortDate(e.date)}`;
+      const half = (text.length * TL_CHAR_PX) / 2 + 6;
+      const cx = Math.min(Math.max(x, TL_X0 - 40 + half), 996 - half);
+      const row = rows.find((r) => r.taken.every(([a, b]) => cx + half < a || cx - half > b));
+      if (!row) throw new Error(`timeline: no free label row for "${e.label}" on track ${track.key}`);
+      row.taken.push([cx - half, cx + half]);
+      const labelY = y + row.dy;
       parts.push(`<circle cx="${x}" cy="${y}" r="4.5" fill="${color}"/>`);
-      if (e.row === "below2") {
-        parts.push(`<line x1="${x}" y1="${y + 6}" x2="${x}" y2="${labelY - 10}" stroke="var(--bd-line)" stroke-width="1" stroke-dasharray="2,3"/>`);
+      if (row.dy !== -16 && row.dy !== 24) {
+        const y2 = row.dy > 0 ? labelY - 10 : labelY + 4;
+        parts.push(`<line x1="${x}" y1="${row.dy > 0 ? y + 6 : y - 6}" x2="${cx}" y2="${y2}" stroke="var(--bd-line)" stroke-width="1" stroke-dasharray="2,3"/>`);
       }
       parts.push(
-        `<text ${anchor} y="${labelY}" font-size="12" fill="var(--bd-ink)">${escapeHtml(e.label)} <tspan fill="var(--bd-ink-2)">· ${escapeHtml(shortDate(e.date))}</tspan></text>`,
+        `<text x="${cx}" text-anchor="middle" y="${labelY}" font-size="12" fill="var(--bd-ink)">${escapeHtml(e.label)} <tspan fill="var(--bd-ink-2)">· ${escapeHtml(shortDate(e.date))}</tspan></text>`,
       );
     }
   });
@@ -641,7 +655,7 @@ ${videoWallHtml}
   </section>
 
   <section id="timeline">
-    <h2><span class="hash">#</span>177 days</h2>
+    <h2><span class="hash">#</span>${String(TIMELINE_DAYS)} days</h2>
     <p class="section-note">${escapeHtml(TIMELINE_INTRO)} Seven tracks, each one a question that kept getting answered. Your AI can read the same story via the <code>get_timeline</code> tool.</p>
     <div class="tl-wrap">
 ${timelineSvg}

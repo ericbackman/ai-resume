@@ -116,6 +116,14 @@ npx wrangler rollback        # interactive: pick the previous deployment
   **Re-validate the same way after any content change:** a fresh-context agent that sees
   only the live MCP catches contradictions between tools that no single-file review does.
 
+- **2026-12-20:** December refresh, on Eric's instruction. Headline is now Data Scientist and
+  the BMO work is described as a daily Python pipeline, a web app and a conversational agent
+  on top (PR #14). The career-break entry is removed everywhere (Eric: "get rid of career
+  break everywhere"), every workspace figure is recounted (sources in job-hunt
+  `resumes/facts.md`, "Recount 2026-12-20"), the timeline runs to December and its day count
+  is computed from the data (`TIMELINE_DAYS`, 280), and timeline labels are placed by measurement:
+  the build throws if a track has more labels than five rows can hold.
+
 ## Escalation
 
 Model tiering: any tier may run the health check and rollback; content edits and

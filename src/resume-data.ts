@@ -1,7 +1,7 @@
 // All resume content, in one place. Every number here was pulled from the
 // workspace it describes (commit logs, config files, operations registries,
 // and the data files themselves — never READMEs, which drift). First pulled
-// 2026-08-10; workspace, session, channel and project figures re-counted 2026-09-14.
+// 2026-08-10; workspace, session, channel and project figures re-counted 2026-12-20.
 // Update this file, redeploy, done.
 
 export const PROFILE = {
@@ -24,8 +24,8 @@ export const PROFILE = {
 export const CHANNEL = {
   handle: "@scubasessions",
   url: "https://youtube.com/@scubasessions",
-  videosPublic: 130,
-  views: 130055,
+  videosPublic: 235,
+  views: 200576,
 };
 
 export interface Part {
@@ -78,8 +78,8 @@ export const PROJECTS: Project[] = [
     numbers: [
       `${CHANNEL.videosPublic} videos public`,
       `${CHANNEL.views.toLocaleString("en-US")} channel views`,
-      "500 source clips catalogued",
-      "264-entry publish queue",
+      "693 source clips catalogued",
+      "364-entry publish queue",
     ],
     tags: ["agentic-ai", "automated", "live"],
     url: CHANNEL.url,
@@ -106,8 +106,8 @@ export const PROJECTS: Project[] = [
     status: "Live at loop.ericbackman.com, private behind Cloudflare Access, refreshed weekly by a scheduled job",
     tech: ["Python (stdlib, tested)", "Cloudflare Workers", "Cloudflare Access", "hand-rolled SVG charts"],
     numbers: [
-      "587 logged sessions across 62 projects",
-      "65,635 tool calls and 13,414 files changed measured",
+      "1,082 logged sessions across 87 projects",
+      "123,616 tool calls and 30,179 files changed measured",
       "157 rated sessions: average trust 81/100, correction rate 0.21",
     ],
     tags: ["agentic-ai", "live", "automated"],
@@ -317,14 +317,14 @@ export const WORKSPACE = {
   headline:
     "An agentic workspace where Claude Code operates with real responsibility behind engineered guardrails.",
   stats: [
-    "50 repositories with substantial history (10+ commits), 49 of them active in the last 30 days. 79 sit on disk in total; the rest are experiments and dead ends, counted honestly.",
-    "2,048 commits across the workspace so far in 2026",
-    "45 hostnames under ericbackman.com: 14 public, 30 closed behind Cloudflare Access, 1 redirect",
-    "587 logged agent sessions across 62 projects: 65,635 tool calls and 13,414 files changed, with the 157 rated sessions trust-scored",
-    "29 custom subagents across the workspace (10 global, 19 project-level), each with a narrow job and scoped tools",
-    "277 memory files across 23 projects, carrying corrections between sessions",
-    "49 operational playbooks, one per live or scheduled system",
-    "31 scheduled Windows jobs, every one through the same retry/log/alert wrapper, plus 5 timers on an always-on home server",
+    "66 repositories with substantial history (10+ commits), 42 of them active in the last 30 days. 102 sit on disk in total; the rest are experiments and dead ends, counted honestly.",
+    "3,821 commits across the workspace so far in 2026",
+    "54 hostnames under ericbackman.com: 15 public, 38 closed behind Cloudflare Access, 1 redirect",
+    "1,082 logged agent sessions across 87 projects: 123,616 tool calls and 30,179 files changed, with the 157 rated sessions trust-scored",
+    "44 custom subagents across the workspace (19 global, 25 project-level), each with a narrow job and scoped tools",
+    "363 memory files across 24 projects, carrying corrections between sessions",
+    "60 operational playbooks, one per live or scheduled system",
+    "37 scheduled Windows jobs, every one through the same retry/log/alert wrapper, plus 16 timers on an always-on home server",
     "4 MCP servers built: YouTube operations, sports databases, personal data platform, and this resume",
   ],
   principles: [
@@ -363,17 +363,6 @@ export const EXPERIENCE = [
     period: "Aug 2025 to present",
     where: "Toronto",
     note: "Daily Python pipeline, web app and conversational AI agent for FRTB SA regulatory capital investigations. Cut analyst investigation time from 2 days to under 15 minutes, and the daily analytics run the trading desks depend on from 5.5 hours to 1.5 hours. Ask the get_bmo_work tool for detail.",
-  },
-  {
-    // The approved career-break block (job-hunt scripts/build_resume.py
-    // EXP_BREAK_HT). Nothing agentic is dated before 2025: every workspace repo
-    // has a first commit on or after 2026-02-23, and this entry used to claim an
-    // "agentic AI lab" from 2022, which the timeline tool contradicted.
-    org: "Career break",
-    role: "Travel and tutoring",
-    period: "Aug 2022 to Aug 2025",
-    where: "Toronto",
-    note: "Tutored math for grades 1-12, landscaped through the summers, and travelled, including the dive trips on his dive map. The workspace this server describes started later, in February 2026.",
   },
   {
     org: "Ecobee",
@@ -455,6 +444,7 @@ export const TIMELINE: TimelineTrack[] = [
       { date: "2026-02-23", label: "Sports DBs", row: "above" },
       { date: "2026-07-10", label: "Video essays", row: "below" },
       { date: "2026-08-08", label: "Own-voice clone", row: "below2" },
+      { date: "2026-11-30", label: "NBA prop sheet", row: "below" },
     ],
   },
   {
@@ -464,9 +454,10 @@ export const TIMELINE: TimelineTrack[] = [
     events: [
       { date: "2026-05-22", label: "Dive map", row: "above" },
       { date: "2026-06-05", label: "Shorts channel live", row: "below" },
-      { date: "2026-07-14", label: "Sleep format greenlit", row: "above", anchor: "end" },
-      { date: "2026-07-19", label: "Second channel", row: "below2", anchor: "end" },
-      { date: "2026-08-12", label: "Instagram Reels", row: "below", anchor: "end" },
+      { date: "2026-07-14", label: "Sleep format greenlit", row: "above" },
+      { date: "2026-07-19", label: "Second channel", row: "below2" },
+      { date: "2026-08-12", label: "Instagram Reels", row: "below" },
+      { date: "2026-11-30", label: "Drone footage map", row: "above" },
     ],
   },
   {
@@ -476,8 +467,9 @@ export const TIMELINE: TimelineTrack[] = [
     events: [
       { date: "2026-06-10", label: "Groovy reborn", row: "above" },
       { date: "2026-06-12", label: "Picks league, first Worker", row: "below" },
-      { date: "2026-07-18", label: "Bot fleet", row: "above", anchor: "end" },
+      { date: "2026-07-18", label: "Bot fleet", row: "above" },
       { date: "2026-08-13", label: "Picks hub", row: "below" },
+      { date: "2026-10-21", label: "Family picks site", row: "above" },
     ],
   },
   {
@@ -488,8 +480,8 @@ export const TIMELINE: TimelineTrack[] = [
       { date: "2026-05-31", label: "First Pages sites", row: "above" },
       { date: "2026-06-12", label: "First Worker + D1", row: "below" },
       { date: "2026-06-28", label: "Durable Objects + Access", row: "below2" },
-      { date: "2026-07-28", label: "Worker apex", row: "above", anchor: "end" },
-      { date: "2026-08-19", label: "Live draft rooms", row: "below", anchor: "end" },
+      { date: "2026-07-28", label: "Worker apex", row: "above" },
+      { date: "2026-08-19", label: "Live draft rooms", row: "below" },
     ],
   },
   {
@@ -499,8 +491,9 @@ export const TIMELINE: TimelineTrack[] = [
     events: [
       { date: "2026-05-24", label: "Travels site", row: "above" },
       { date: "2026-07-01", label: "Deduped library", row: "below" },
-      { date: "2026-07-02", label: "Photo map", row: "above", anchor: "end" },
-      { date: "2026-08-14", label: "Trip galleries", row: "below2", anchor: "end" },
+      { date: "2026-07-02", label: "Photo map", row: "above" },
+      { date: "2026-08-14", label: "Trip galleries", row: "below2" },
+      { date: "2026-08-29", label: "Local photo index", row: "above" },
     ],
   },
   {
@@ -512,6 +505,8 @@ export const TIMELINE: TimelineTrack[] = [
       { date: "2026-06-02", label: "Newsletter", row: "below" },
       { date: "2026-07-01", label: "Trust dashboard", row: "above" },
       { date: "2026-08-03", label: "Local-model lab", row: "below" },
+      { date: "2026-09-11", label: "Standing ops agent", row: "above" },
+      { date: "2026-10-25", label: "Legal review gate", row: "below" },
     ],
   },
   {
@@ -521,14 +516,20 @@ export const TIMELINE: TimelineTrack[] = [
     events: [
       { date: "2026-05-08", label: "Job-hunt ops", row: "above" },
       { date: "2026-06-27", label: "Rejection audit", row: "below" },
-      { date: "2026-07-28", label: "MCP resume live", row: "above", anchor: "end" },
-      { date: "2026-08-16", label: "Workday watch", row: "below", anchor: "end" },
+      { date: "2026-07-28", label: "MCP resume live", row: "above" },
+      { date: "2026-08-16", label: "Workday watch", row: "below" },
     ],
   },
 ];
 
+/** Days from the first event on the timeline to the last, computed so it cannot drift. */
+export const TIMELINE_DAYS = (() => {
+  const all = TIMELINE.flatMap((t) => t.events.map((e) => Date.parse(e.date)));
+  return Math.round((Math.max(...all) - Math.min(...all)) / 86400000);
+})();
+
 export const TIMELINE_INTRO =
-  "Outside a portfolio page from 2017 and one archived stats folder, every repository in the workspace has a first commit on or after 2026-02-23. First sports database to this server: 155 days.";
+  "Outside a portfolio page from 2017 and one archived stats folder, every repository in the workspace has a first commit on or after 2026-02-23. First sports database to this server: 155 days. First commit to the latest event on this timeline: " + String(TIMELINE_DAYS) + " days.";
 
 // Featured on the landing page. All shot by Eric, all cut/uploaded/scheduled
 // by the studio pipeline. Thumbnails come from i.ytimg.com; tiles link out
@@ -545,5 +546,5 @@ export const META = {
   what: "This server is Eric's resume, published as a Model Context Protocol server so AI assistants can query it directly.",
   why: "A resume can claim anything. This one is built as evidence: it is served by an MCP server Eric built, its narrative was written by the AI he works with every day, and every number in it was pulled from the workspace it describes.",
   how: "Hand-rolled JSON-RPC over Streamable HTTP on a Cloudflare Worker. No runtime dependencies. Stateless. The content lives in one typed data module.",
-  written: "2026-09-14",
+  written: "2026-12-20",
 };
