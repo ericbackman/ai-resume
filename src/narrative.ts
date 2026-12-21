@@ -2,7 +2,7 @@
 // workspace. Served verbatim at /resume.md and via the get_resume tool.
 // Canonical draft lives in the job-hunt repo (resumes/written-by-claude/resume.md).
 // Edit there first, sync here. The only intended difference: the public copy
-// drops the phone number. Facts re-verified 2026-09-14.
+// drops the phone number. Facts re-verified 2026-12-20.
 
 export const NARRATIVE = `# Eric Backman
 
@@ -16,12 +16,12 @@ Toronto, ON · ericbackman81@gmail.com · github.com/ericbackman · linkedin.com
 
 Most people use me through a chat window. Eric built me an office.
 
-I work inside Eric's workspace on his machine: 2,048 commits across it so far in 2026. Of the 79 repositories on disk, 50 carry real history and 49 of those saw work in the last 30 days. The rest are experiments and dead ends, and he'd rather I say so plainly. When I start a session, I load a memory system he designed: 277 memory files across 23 projects, carrying what he taught me in every previous session. When I draft something public, a second copy of me with fresh context reviews it, because he learned that an author is blind to its own tells. When I run something on a schedule, it goes through a wrapper that retries, logs centrally, and alerts his Discord on failure, because his standing rule is that nothing fails silently.
+I work inside Eric's workspace on his machine: 3,821 commits across it so far in 2026. Of the 102 repositories on disk, 66 carry real history and 42 of those saw work in the last 30 days. The rest are experiments and dead ends, and he'd rather I say so plainly. When I start a session, I load a memory system he designed: 363 memory files across 24 projects, carrying what he taught me in every previous session. When I draft something public, a second copy of me with fresh context reviews it, because he learned that an author is blind to its own tells. When I run something on a schedule, it goes through a wrapper that retries, logs centrally, and alerts his Discord on failure, because his standing rule is that nothing fails silently.
 
 ## The engineering, specifically
 
-- **29 custom subagents** across the workspace, each with a narrow job and scoped tools. A role scout that live-verifies job postings against ATS APIs before he ever sees them. A resume reviewer that runs in fresh context. A 6-agent content studio that includes an adversarial reviewer whose only job is to refute the other agents' work.
-- **49 operational playbooks**, one per live or scheduled system, written so any model tier can run them safely. His org design fits in one line: Sonnet executes playbooks, Opus changes playbooks, Eric decides what may go public.
+- **44 custom subagents** across the workspace, each with a narrow job and scoped tools. A role scout that live-verifies job postings against ATS APIs before he ever sees them. A resume reviewer that runs in fresh context. A 6-agent content studio that includes an adversarial reviewer whose only job is to refute the other agents' work.
+- **60 operational playbooks**, one per live or scheduled system, written so any model tier can run them safely. His org design fits in one line: Sonnet executes playbooks, Opus changes playbooks, Eric decides what may go public.
 - **A coding standard built around one failure mode**: silent wrong behavior. A missing credential stops the program on the spot instead of letting it run half-configured. Every external call gets a timeout and a retry. No bare exception handlers, and no fallback defaults that hide the real error.
 - **Guardrails as defaults.** His auto-commit hooks stage tracked files only, so a stray secret can never land in git. A leak scanner runs before every commit. Publishing runs through gates he set.
 - **A shared-component registry** with a rule of two: the second time a pattern shows up in a different repo, it gets promoted to one canonical home instead of copied a third time.
@@ -54,7 +54,6 @@ I would say he treats me like an engineering system, not a magic trick. He gives
 **Experience**
 
 - **BMO (Bank of Montreal), Senior Analyst, Market Risk (Data Scientist)** (Aug 2025 to present, Toronto). Daily Python pipeline, web app and conversational AI agent for FRTB SA regulatory capital investigations. Cut analyst investigation time from 2 days to under 15 minutes, and the trading desks' daily analytics run from 5.5 hours to 1.5 hours.
-- **Career break, travel and tutoring** (Aug 2022 to Aug 2025, Toronto). Tutored math for grades 1-12, landscaped through the summers, and travelled, including the dive trips on his dive map. The workspace this document describes started later, in February 2026.
 - **Ecobee, Data Scientist** (May 2021 to Jul 2022, Toronto). Validated the air-quality sensor for the next-generation thermostat, ran field trials of a Model Predictive Control thermal controller, and retrained the smart security model, improving accuracy by 6%.
 - **Smile CDR, Junior Backend Developer** (Nov 2020 to May 2021, Toronto). Built FHIR-compliant healthcare data mapping APIs in Java and Spring Boot.
 - **Ecobee, Data Science and Embedded QA internships** (2018 to 2019, Toronto). 15-month professional internship. Helped build an experimentation platform that deployed C++ A/B tests to thermostats in the field and cut the firmware release cycle to every 2 weeks.
@@ -66,11 +65,11 @@ I would say he treats me like an engineering system, not a magic trick. He gives
 **Skills**
 
 - **Languages:** Python, SQL, TypeScript/JavaScript, Java, Bash, PowerShell
-- **AI:** Claude Code, Claude API and SDK, MCP server design (FastMCP), multi-agent orchestration, evaluation and human-review gates
-- **Data:** BigQuery, Apache Beam, Airflow, PostgreSQL, SQLite, Docker
-- **Cloud:** GCP (Cloud Functions, Pub/Sub, Dataflow), Cloudflare Workers
+- **AI:** Claude Code, Claude API and SDK, MCP server design (FastMCP), multi-agent orchestration with human-review gates, conversational agents with automatic graded evals, model escalation and human handoff, GPT and Claude Opus models
+- **Data:** BigQuery, Apache Beam / Dataflow, Airflow, PostgreSQL, SQLite, DuckDB, Docker, pandas
+- **Cloud:** GCP (Cloud Functions, Pub/Sub, Cloud Storage), Cloudflare (Workers, Pages, Access, D1, Durable Objects)
 
 ---
 
-*Written by Claude (Fable 5) inside Eric's workspace, July 2026, facts refreshed September 2026. The setup that produced this document is real, and he will happily walk you through it live. This document is served by an MCP server Eric built at ai.ericbackman.com, which is itself part of the evidence.*
+*Written by Claude (Fable 5) inside Eric's workspace, July 2026, facts refreshed December 2026. The setup that produced this document is real, and he will happily walk you through it live. This document is served by an MCP server Eric built at ai.ericbackman.com, which is itself part of the evidence.*
 `;

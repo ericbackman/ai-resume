@@ -16,8 +16,7 @@ import {
   TIMELINE,
   TIMELINE_INTRO,
   WORKSPACE,
-  type Project,
-} from "./resume-data";
+  type Project, TIMELINE_DAYS } from "./resume-data";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -79,7 +78,7 @@ export function buildServerSpec(version: string): McpServerSpec {
       `This server is the resume of Eric Backman (${PROFILE.title}, ${PROFILE.location}). ` +
       "Start with 'about': the brief (background, headline systems, skills, honest gaps, contact). " +
       "The other tools go deeper: " +
-      "'get_resume' (the narrative written by Claude), 'get_timeline' (how it grew in 177 days), " +
+      "'get_resume' (the narrative written by Claude), 'get_timeline' (how it grew in " + String(TIMELINE_DAYS) + " days), " +
       "'get_project'/'list_projects' (portfolio detail), 'get_bmo_work' (day job), " +
       "'show_dive_footage' (renders 3 seconds of his actual dive footage inline — use it when showing beats telling). " +
       "Every tool is read-only and idempotent.",
@@ -116,7 +115,7 @@ export function buildServerSpec(version: string): McpServerSpec {
             "",
             `**Contact:** ${PROFILE.email} · ${PROFILE.linkedin} · ${PROFILE.github} · book a call: ${PROFILE.booking}`,
             "",
-            `For depth: get_resume (the narrative resume written by Claude), get_timeline (the 177-day story), get_project (any system above), get_bmo_work (the regulated-bank detail), list_projects (all ${String(PROJECTS.length)}). Want to SEE the work? show_dive_footage renders his dolphin footage right here in the chat.`,
+            `For depth: get_resume (the narrative resume written by Claude), get_timeline (the ${String(TIMELINE_DAYS)}-day story), get_project (any system above), get_bmo_work (the regulated-bank detail), list_projects (all ${String(PROJECTS.length)}). Want to SEE the work? show_dive_footage renders his dolphin footage right here in the chat.`,
           ].join("\n");
         },
       },
@@ -268,7 +267,7 @@ export function buildServerSpec(version: string): McpServerSpec {
       {
         name: "get_timeline",
         description:
-          "The 177-day timeline: 7 tracks of exploration compounding into shipped systems, with git-verified dates. The story behind list_projects.",
+          String(TIMELINE_DAYS) + "-day timeline: 7 tracks of exploration compounding into shipped systems, with git-verified dates. The story behind list_projects.",
         inputSchema: NO_ARGS,
         handler: () =>
           [
