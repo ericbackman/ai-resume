@@ -69,12 +69,12 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "content-studio",
-    name: "Scuba Sessions studio (YouTube + Instagram)",
-    oneLiner: "Tools that let Claude turn a pile of raw dive footage into a running YouTube channel and an Instagram feed.",
+    name: "Scuba Sessions studio (YouTube)",
+    oneLiner: "Tools that let Claude turn a pile of raw dive footage into a running YouTube channel.",
     description:
-      "Claude takes Eric's raw 4K scuba footage and does the rest: reviews the clip library, defines each cut, color-corrects and reframes to a 9:16 Short in one ffmpeg pass, writes the title, uploads as private, and schedules the publish drip. Daily jobs keep the queue moving. Since August a single weekly manager runs both surfaces at once, with a sync gate that stops the same clip going out twice. Eric dives and ratifies each Shorts refill. Hour-long ambient dive videos ship through the same tools, with a 6-agent research, storyboard, and review crew behind the narrated ones.",
-    status: `Live channel (${CHANNEL.handle}) plus Instagram Reels, 7 scheduled jobs`,
-    tech: ["Python (stdlib render pipeline)", "ffmpeg", "YouTube Data + Analytics APIs", "Instagram Graph API", "Claude subagents"],
+      "Claude takes Eric's raw 4K scuba footage and does the rest: reviews the clip library, defines each cut, color-corrects and reframes to a 9:16 Short in one ffmpeg pass, writes the title, uploads as private, and schedules the publish drip. Daily jobs keep the queue moving. Every Sunday a manager agent reviews the week and proposes the next batch. Eric dives and ratifies each Shorts refill. Hour-long ambient dive videos ship through the same tools, with a 6-agent research, storyboard, and review crew behind the narrated ones.",
+    status: `Live channel (${CHANNEL.handle}), 5 scheduled jobs`,
+    tech: ["Python (stdlib render pipeline)", "ffmpeg", "YouTube Data + Analytics APIs", "Claude subagents"],
     numbers: [
       `${CHANNEL.videosPublic} videos public`,
       `${CHANNEL.views.toLocaleString("en-US")} channel views`,
@@ -84,17 +84,17 @@ export const PROJECTS: Project[] = [
     tags: ["agentic-ai", "automated", "live"],
     url: CHANNEL.url,
     parts: [
-      { name: "footage intake", note: "catalogues the 4K clip library (500 clips) and defines each Short's cut" },
+      { name: "footage intake", note: "catalogues the 4K clip library (693 clips) and defines each Short's cut" },
       { name: "editor", note: "trim, underwater color correction, 9:16 reframe, text overlays, one ffmpeg pass" },
       { name: "upload & schedule", note: "uploads as private, then drips publishes on a schedule" },
       { name: "analytics monitor", note: "daily velocity and playlist checks, flags feed misses" },
       { name: "long-form crew", note: "6 agents (research, storyboard, visuals, edit, adversarial review, management) for narrated long-form" },
-      { name: "social manager", note: "weekly loop across both surfaces: an Opus manager diagnoses and decides, three Sonnet legs do the grunt work, Eric gets one decision" },
+      { name: "social manager", note: "weekly review loop: an Opus manager diagnoses and decides, Sonnet legs do the grunt work, Eric gets one decision" },
     ],
     detail: [
-      "The manager is an org chart, not a prompt: an Opus agent owns the plan and hands the deterministic legs (analytics, YouTube ops, Instagram ops) to Sonnet agents whose tool lists omit every publish and delete call.",
+      "The manager is an org chart, not a prompt: an Opus agent owns the plan and hands the deterministic legs (analytics, YouTube ops) to Sonnet agents whose tool lists omit every publish and delete call.",
       "Formats are greenlit on data: a 64-minute sleep-video pilot earned 19.6 watch-hours against 5.6 and 1.3 for its comparables, so the format shipped and hour-long ambient dives are now a regular slot.",
-      "Scheduled jobs post on a daily drip, unattended, so the checks run before a post goes out. A gate refuses to post a clip to Instagram ahead of its YouTube date. Since September Eric ratifies each monthly Shorts refill, and long-form waits for his review by default.",
+      "Scheduled jobs post on a daily drip, unattended, so the checks run before a post goes out. Since September Eric ratifies each monthly Shorts refill, and long-form waits for his review by default.",
     ],
   },
   {
@@ -456,7 +456,6 @@ export const TIMELINE: TimelineTrack[] = [
       { date: "2026-06-05", label: "Shorts channel live", row: "below" },
       { date: "2026-07-14", label: "Sleep format greenlit", row: "above" },
       { date: "2026-07-19", label: "Second channel", row: "below2" },
-      { date: "2026-08-12", label: "Instagram Reels", row: "below" },
       { date: "2026-11-30", label: "Drone footage map", row: "above" },
     ],
   },
