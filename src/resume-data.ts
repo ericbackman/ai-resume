@@ -6,7 +6,7 @@
 
 export const PROFILE = {
   name: "Eric Backman",
-  title: "Data Engineer & Applied AI, Agentic Systems",
+  title: "Data Scientist, AI Agents and Automation",
   location: "Toronto, ON, Canada",
   email: "ericbackman81@gmail.com",
   github: "https://github.com/ericbackman",
@@ -14,7 +14,7 @@ export const PROFILE = {
   website: "https://ericbackman.com",
   booking: "https://calendar.app.google/YUR2Cv6ayZyb8wXC8",
   summary:
-    "Data engineer and applied AI builder in Toronto. At BMO he builds the data platform and multi-agent LLM pipelines behind FRTB regulatory capital investigations. At home he runs an agentic workspace where Claude Code operates with real responsibility behind engineered guardrails: memory, review gates, playbooks, and a session-level trust score. This server is itself one of his projects.",
+    "Data scientist in Toronto who builds AI agents and the automation underneath them. At BMO he built the daily Python pipeline, the web app and the conversational AI agent behind FRTB regulatory capital investigations. At home he runs an agentic workspace where Claude Code operates with real responsibility behind engineered guardrails: memory, review gates, playbooks, and a session-level trust score. This server is itself one of his projects.",
 };
 
 // The live channel, in one place. The landing page's video section and the
@@ -341,18 +341,19 @@ export const WORKSPACE = {
 export const BMO_WORK = {
   role: "Senior Analyst, Market Risk (Data Scientist), Aug 2025 to present",
   headline:
-    "Builds the data platform and multi-agent LLM pipelines behind FRTB (Fundamental Review of the Trading Book) regulatory capital investigations. Risk analysts now get answers in under 15 minutes that used to take 2 days, and the daily analytics run the trading desks depend on went from 5.5 hours to 1.5 hours, so the desks get forecasting numbers early enough to act on them.",
+    "Built the daily Python pipeline, the web app and the conversational AI agent behind FRTB (Fundamental Review of the Trading Book) regulatory capital investigations. Risk analysts now get answers in under 15 minutes that used to take 2 days, and the daily analytics run the trading desks depend on went from 5.5 hours to 1.5 hours, so the desks get forecasting numbers early enough to act on them.",
   detail: [
-    "Partners directly with risk analysts as the technical deployment lead, redesigning manual Excel and data-cleaning processes into AI-driven workflows and driving their adoption.",
-    "Built a natural-language-to-SQL assistant so 5+ analysts query financial data in plain English instead of building spreadsheets.",
-    "Designed an AI platform automating the extraction, comparison, and analysis of risk-weighted assets across FRTB SA asset classes for capital investigations.",
-    "Integrated multiple LLM agents and specialized models into orchestrated pipelines that help analysts identify capital movements quickly.",
-    "Built secure ML pipelines ingesting sensitive risk data inside BMO's governance framework, with logging, monitoring, and anomaly detection watching for drift.",
-    "Developed evaluation protocols for every AI module used in capital investigations, with human auditor loops, bias documentation, and approval checklists.",
-    "Worked with risk SMEs, IT, and compliance to keep the platform inside OSFI and Basel III frameworks.",
+    "Built the Python pipeline that pulls the raw risk data and runs the regulatory capital calculations every working day, once the upstream taxonomy job finishes.",
+    "Built the web app analysts use to monitor each run. It serves the results through APIs and is becoming their primary view.",
+    "Built a conversational AI agent on top that 5+ analysts use instead of building spreadsheets. It calls the web app's APIs, a read-only file fetcher, SQL and a Jupyter notebook toolset, and keeps memory across turns.",
+    "Every agent answer is graded automatically against a custom rubric: correctness, clarity, brevity, timing and cost. An orchestrator agent hands each answer to evaluation agents as the final step, and every run and grade is logged.",
+    "A failed answer is escalated to a more expensive model when that is likely to fix it, and otherwise handed to the analyst with an explanation. The blocking checks run early in the pipeline, so a bad run stops before it wastes time.",
+    "The agents run on GPT and Claude Opus models, driven through GitHub Copilot in VS Code.",
+    "Cut the daily analytics run the trading desks depend on from 5.5 hours to 1.5 hours by rewriting slow legacy code.",
+    "Partners directly with risk analysts, turning manual Excel and data-cleaning processes into automated workflows.",
   ],
   context:
-    "This is agentic AI deployed inside a regulated bank: human-review loops, model governance, and explainability are not add-ons, they are the operating conditions.",
+    "This is agentic AI inside a regulated bank: every answer is graded, and a human analyst is the fallback when the agent fails.",
 };
 
 export const EXPERIENCE = [
@@ -361,7 +362,7 @@ export const EXPERIENCE = [
     role: "Senior Analyst, Market Risk (Data Scientist)",
     period: "Aug 2025 to present",
     where: "Toronto",
-    note: "Data platform and multi-agent LLM pipelines for FRTB SA regulatory capital investigations. Cut analyst investigation time from 2 days to under 15 minutes, and the daily analytics run the trading desks depend on from 5.5 hours to 1.5 hours. Ask the get_bmo_work tool for detail.",
+    note: "Daily Python pipeline, web app and conversational AI agent for FRTB SA regulatory capital investigations. Cut analyst investigation time from 2 days to under 15 minutes, and the daily analytics run the trading desks depend on from 5.5 hours to 1.5 hours. Ask the get_bmo_work tool for detail.",
   },
   {
     // The approved career-break block (job-hunt scripts/build_resume.py
@@ -411,6 +412,8 @@ export const SKILLS = {
     "Claude API and SDK: LLM pipelines, prompt design, evaluation",
     "MCP: server design and tool interfaces (FastMCP, and this hand-rolled server)",
     "Multi-agent orchestration with human-review gates",
+    "Conversational agents with tool use and memory; automatic rubric-graded evals, model escalation and human handoff",
+    "GPT and Claude Opus models; GitHub Copilot agents in VS Code",
   ],
   data: ["BigQuery", "Apache Beam / Dataflow", "Airflow", "PostgreSQL", "SQLite", "DuckDB", "Docker", "pandas"],
   cloud: ["GCP (Cloud Functions, Pub/Sub, Cloud Storage)", "Cloudflare (Workers, Pages, Access, D1, Durable Objects)"],

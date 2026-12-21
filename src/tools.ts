@@ -181,7 +181,7 @@ export function buildServerSpec(version: string): McpServerSpec {
       {
         name: "get_bmo_work",
         description:
-          "Eric's day job: agentic AI and the data platform for FRTB regulatory capital at BMO, in detail.",
+          "Eric's day job: the daily pipeline, web app and AI agent for FRTB regulatory capital at BMO, in detail.",
         inputSchema: NO_ARGS,
         handler: () =>
           [
