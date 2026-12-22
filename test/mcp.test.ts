@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { handleMessage, parseErrorResult, type McpServerSpec } from "../src/mcp";
-import { PROJECTS } from "../src/resume-data";
+import { LANDING_HTML } from "../src/landing";
+import { PROJECTS, REVIEW_LOOP } from "../src/resume-data";
 import { buildServerSpec, HIGHLIGHT_SLUGS } from "../src/tools";
 
 const spec: McpServerSpec = buildServerSpec("test");
@@ -178,5 +179,29 @@ describe("the about brief", () => {
       expect(project, slug).toBeDefined();
       expect(about).toContain(project?.name);
     }
+  });
+});
+
+describe("the Sunday review loop diagram", () => {
+  const figure = /<figure class="loop"[\s\S]*?<\/figure>/.exec(LANDING_HTML)?.[0] ?? "";
+
+  it("sits right after its own project card", () => {
+    const card = LANDING_HTML.indexOf(`<article class="card" data-slug="${REVIEW_LOOP.slug}"`);
+    const cardEnd = LANDING_HTML.indexOf("</article>", card);
+    expect(card).toBeGreaterThan(-1);
+    expect(LANDING_HTML.slice(cardEnd + "</article>".length).trimStart().startsWith('<figure class="loop"')).toBe(true);
+  });
+
+  it("carries every step as text, in order", () => {
+    const at = REVIEW_LOOP.steps.map((s, i) => figure.indexOf(`${i + 1} · ${s.verb}`));
+    expect(at).toHaveLength(6);
+    expect(at.every((pos, i) => pos > (at[i - 1] ?? 0))).toBe(true);
+  });
+
+  // The manager's tool list is not restricted the way the helpers' are, so the
+  // page must not claim that no agent can publish.
+  it("limits the no-publish claim to the helper agents", () => {
+    expect(figure).toContain("The analytics and YouTube ops agents have no publish or delete tool");
+    expect(figure).not.toMatch(/(no|every|any) agent('s)?\b/i);
   });
 });
