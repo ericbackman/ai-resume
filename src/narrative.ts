@@ -57,6 +57,7 @@ I would say he treats me like an engineering system, not a magic trick. He gives
 - **Ecobee, Data Scientist** (May 2021 to Jul 2022, Toronto). Validated the air-quality sensor for the next-generation thermostat, ran field trials of a Model Predictive Control thermal controller, and retrained the smart security model, improving accuracy by 6%.
 - **Smile CDR, Junior Backend Developer** (Nov 2020 to May 2021, Toronto). Built FHIR-compliant healthcare data mapping APIs in Java and Spring Boot.
 - **Ecobee, Data Science and Embedded QA internships** (2018 to 2019, Toronto). 15-month professional internship. Helped build an experimentation platform that deployed C++ A/B tests to thermostats in the field and cut the firmware release cycle to every 2 weeks.
+- **TD (Toronto-Dominion Bank), Summer Intern, EasyWeb** (May to Aug 2016 and May to Aug 2017). Worked two summers on the product team for EasyWeb, the consumer web banking platform.
 
 **Education**
 
