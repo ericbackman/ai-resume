@@ -50,6 +50,67 @@ export interface Project {
   detail?: string[];
 }
 
+export type LoopActor = "check" | "agent" | "me" | "output";
+
+export interface LoopStep {
+  verb: string;
+  title: string;
+  note: string;
+  actor: LoopActor;
+}
+
+export interface LoopPanel {
+  title: string;
+  items: Array<{ title: string; note: string }>;
+}
+
+/** The Scuba Sessions Sunday review, drawn as a diagram beside the content-studio card. */
+export const REVIEW_LOOP: {
+  slug: string;
+  title: string;
+  intro: string;
+  steps: LoopStep[];
+  repeat: string;
+  panels: LoopPanel[];
+} = {
+  slug: "content-studio",
+  title: "Scuba Sessions: the Sunday review loop",
+  intro:
+    "Every Sunday a team of Claude agents reviews my dive channel and proposes the next batch of videos. No new Shorts join the queue until I say yes.",
+  steps: [
+    { verb: "Check", title: "Did last week run?", note: "Confirms the scheduled jobs ran and the publish queue is clean before anything else.", actor: "check" },
+    { verb: "Measure", title: "Analytics agent", note: "Pulls the week's views, retention and watch hours. Changes nothing on YouTube.", actor: "agent" },
+    { verb: "Diagnose", title: "Manager agent", note: "Stronger model. Works out which videos held viewers, which lost them, and why.", actor: "agent" },
+    { verb: "Propose", title: "YouTube ops agent", note: "If fewer than 30 days are booked, drafts the next batch of clips.", actor: "agent" },
+    { verb: "Decide", title: "One message to me", note: "One decision, with the full report behind it. I approve or change the batch.", actor: "me" },
+    {
+      verb: "Publish",
+      title: "YouTube",
+      note: `Approved clips join the queue and post one a day. ${CHANNEL.videosPublic} videos, ${CHANNEL.views.toLocaleString("en-US")} views so far.`,
+      actor: "output",
+    },
+  ],
+  repeat: "Next Sunday it starts again, and the new videos' numbers feed step 2.",
+  panels: [
+    {
+      title: "What the agents cannot do",
+      items: [
+        // Scoped to the two helpers on purpose: the manager's own tool list is not restricted this way.
+        { title: "Publish (helper agents)", note: "The analytics and YouTube ops agents have no publish or delete tool in their tool lists." },
+        { title: "Guess", note: "A decision the playbook does not cover goes to the manager, then to me." },
+        { title: "Fail quietly", note: "Every run is logged, and a failed run posts an alert to my Discord." },
+      ],
+    },
+    {
+      title: "What I do",
+      items: [
+        { title: "Dive and film", note: "All the footage is mine, in 4K." },
+        { title: "Approve", note: "About once a month, a month of Shorts at a time." },
+      ],
+    },
+  ],
+};
+
 // Curated to the systems with the most to show, each carrying its honest status,
 // verified against their own data files.
 // Tag "agentic-ai" marks projects where AI agents do the operating, not just

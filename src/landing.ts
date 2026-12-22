@@ -3,7 +3,7 @@
 // drift. Client JS builds DOM via createElement/textContent only — no
 // innerHTML with dynamic content, matching the workspace house rule.
 
-import { PROFILE, META, PROJECTS, WORKSPACE, FEATURED_VIDEOS, TIMELINE, TIMELINE_DAYS, TIMELINE_INTRO, CHANNEL, type Project } from "./resume-data";
+import { PROFILE, META, PROJECTS, WORKSPACE, FEATURED_VIDEOS, TIMELINE, TIMELINE_DAYS, TIMELINE_INTRO, CHANNEL, REVIEW_LOOP, type LoopActor, type Project } from "./resume-data";
 import { buildServerSpec, shortDate } from "./tools";
 import { theme, type ThemeName } from "./tokens";
 
@@ -169,7 +169,53 @@ const filterChipsHtml = FILTERS.map(
     `<button class="chip filter-chip${i === 0 ? " active" : ""}" data-filter="${escapeHtml(f.key)}" aria-pressed="${i === 0 ? "true" : "false"}">${escapeHtml(f.label)}</button>`,
 ).join("\n");
 
-const cardsHtml = PROJECTS.map(projectCardHtml).join("\n");
+// The diagram is real text in an ordered list, so a screen reader or a crawler
+// gets the same six steps in order. Only the arrows are drawn in CSS.
+const LOOP_ACTOR_LABEL: Record<LoopActor, string> = {
+  check: "safety check",
+  agent: "Claude agent",
+  me: "me",
+  output: "",
+};
+
+function reviewLoopHtml(tags: string[]): string {
+  const steps = REVIEW_LOOP.steps
+    .map((s, i) => {
+      const actor = LOOP_ACTOR_LABEL[s.actor];
+      const who = actor === "" ? "" : `<span class="loop-who">${escapeHtml(actor)}</span>`;
+      return `<li class="loop-step loop-${s.actor}">
+      <div class="loop-top"><span>${i + 1} · ${escapeHtml(s.verb)}</span>${who}</div>
+      <strong>${escapeHtml(s.title)}</strong>
+      <p>${escapeHtml(s.note)}</p>
+    </li>`;
+    })
+    .join("\n    ");
+  const panels = REVIEW_LOOP.panels
+    .map((panel) => {
+      const items = panel.items
+        .map((it) => `<li><strong>${escapeHtml(it.title)}</strong><p>${escapeHtml(it.note)}</p></li>`)
+        .join("");
+      return `<div class="loop-panel"><h4>${escapeHtml(panel.title)}</h4><ul>${items}</ul></div>`;
+    })
+    .join("\n    ");
+  return `<figure class="loop" id="sunday-loop" data-tags="${escapeHtml(tags.join(" "))}" aria-labelledby="loop-title">
+  <figcaption>
+    <h3 id="loop-title">${escapeHtml(REVIEW_LOOP.title)}</h3>
+    <p>${escapeHtml(REVIEW_LOOP.intro)}</p>
+  </figcaption>
+  <ol class="loop-steps" role="list">
+    ${steps}
+  </ol>
+  <p class="loop-repeat"><span aria-hidden="true">↺</span> ${escapeHtml(REVIEW_LOOP.repeat)}</p>
+  <div class="loop-panels">
+    ${panels}
+  </div>
+</figure>`;
+}
+
+const cardsHtml = PROJECTS.map((p) =>
+  p.slug === REVIEW_LOOP.slug ? `${projectCardHtml(p)}\n${reviewLoopHtml(p.tags)}` : projectCardHtml(p),
+).join("\n");
 
 // ---- timeline SVG (dark, JetBrains Mono, generated from TIMELINE) --------
 
@@ -493,13 +539,13 @@ export const LANDING_HTML = `<!doctype html>
 
   /* system map */
   .filters { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(290px,1fr)); gap:12px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(290px,1fr)); gap:12px; grid-auto-flow:row dense; }
   .card {
     background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:14px 16px;
     cursor:pointer; transition:transform .12s ease, border-color .12s ease, box-shadow .12s ease;
   }
   .card:hover { transform:translateY(-2px); border-color:var(--border-glow); box-shadow:0 4px 24px var(--card-shadow); }
-  .card.hidden { display:none; }
+  .card.hidden, .loop.hidden { display:none; }
   .card-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
   .card h3 { margin:0 0 4px; font-size:15px; }
   .card p { margin:0; color:var(--muted); font-size:13px; }
@@ -516,6 +562,54 @@ export const LANDING_HTML = `<!doctype html>
   .status-scheduled { color:var(--cyan-ink); }
   .status-complete .dot { background:var(--muted); }
   @keyframes pulse { 50% { opacity:.45; } }
+
+  /* Sunday review loop. Two rows on a wide screen, the second running right to
+     left so step 6 lands under step 1 and the loop closes. One column otherwise. */
+  .loop {
+    grid-column:1/-1; min-width:0; margin:0; padding:18px 18px 20px;
+    background:var(--panel); border:1px solid var(--border); border-radius:12px;
+  }
+  .loop h3 { margin:0 0 4px; font-size:15px; }
+  .loop p { margin:0; color:var(--muted); font-size:13px; line-height:1.5; }
+  .loop figcaption p { max-width:90ch; }
+  .loop-steps, .loop-panel ul { list-style:none; margin:0; padding:0; }
+  .loop strong { display:block; font-size:14px; line-height:1.35; }
+  .loop-steps { display:grid; grid-template-columns:minmax(0,1fr); gap:30px; margin:16px 0 14px; }
+  .loop-step {
+    position:relative; background:var(--bg); border:1px solid var(--border);
+    border-left:4px solid var(--border); border-radius:10px; padding:10px 13px 12px;
+  }
+  .loop-check { border-left-color:var(--bd-loss); }
+  .loop-agent { border-left-color:var(--violet); }
+  .loop-me { border-left-color:var(--accent); }
+  .loop-top { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 10px; margin-bottom:4px; font-size:12px; color:var(--muted); }
+  .loop-step::after {
+    content:"↓"; content:"↓" / ""; position:absolute; top:100%; left:0; right:0; height:30px;
+    display:flex; align-items:center; justify-content:center; color:var(--text); font-size:17px; line-height:1;
+  }
+  .loop-step:last-child::after { display:none; }
+  .loop-panels { display:grid; grid-template-columns:minmax(0,1fr); gap:18px; margin-top:18px; padding-top:16px; border-top:1px solid var(--border); }
+  .loop h4 { margin:0 0 8px; font-size:13px; }
+  .loop-panel ul { display:grid; gap:10px; }
+  .loop-panel li { border-left:2px solid var(--border); padding-left:11px; }
+  .loop-panel strong { font-size:13px; }
+  @media (min-width:800px) {
+    .loop-steps { grid-template-columns:repeat(3, minmax(0,1fr)); gap:34px; }
+    .loop-step:nth-child(4) { grid-area:2 / 3; }
+    .loop-step:nth-child(5) { grid-area:2 / 2; }
+    .loop-step:nth-child(6) { grid-area:2 / 1; }
+    .loop-step::after { height:34px; }
+    .loop-step:nth-child(1)::after, .loop-step:nth-child(2)::after {
+      content:"→"; content:"→" / ""; top:0; bottom:0; left:100%; right:auto; width:34px; height:auto;
+    }
+    .loop-step:nth-child(4)::after, .loop-step:nth-child(5)::after {
+      content:"←"; content:"←" / ""; top:0; bottom:0; left:auto; right:calc(100% + 4px); width:34px; height:auto;
+    }
+    .loop-step:nth-child(6)::after { content:"↑"; content:"↑" / ""; display:flex; top:auto; bottom:100%; }
+    .loop-panels { grid-template-columns:3fr 2fr; gap:24px; }
+    .loop-panel:first-child ul { grid-template-columns:repeat(3, minmax(0,1fr)); }
+    .loop-panel:last-child ul { grid-template-columns:repeat(2, minmax(0,1fr)); }
+  }
 
   /* timeline */
   .tl-wrap {
@@ -811,7 +905,7 @@ then tell me whether Eric fits this role: [paste the job description]</code></pr
       chips[i].classList.toggle("active", active);
       chips[i].setAttribute("aria-pressed", active ? "true" : "false");
     }
-    var cards = document.querySelectorAll(".card");
+    var cards = document.querySelectorAll(".card, .loop");
     for (var j = 0; j < cards.length; j++) {
       var tags = (cards[j].getAttribute("data-tags") || "").split(" ");
       cards[j].classList.toggle("hidden", key !== "all" && tags.indexOf(key) === -1);
