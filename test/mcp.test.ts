@@ -150,6 +150,17 @@ describe("tools", () => {
     }
   });
 
+  it("the TD internships read the same in get_experience and get_resume", () => {
+    const line =
+      "- **TD (Toronto-Dominion Bank), Summer Intern, EasyWeb** (May to Aug 2016 and May to Aug 2017). " +
+      "Worked two summers on the product team for EasyWeb, the consumer web banking platform.";
+    for (const name of ["get_experience", "get_resume"]) {
+      const result = resultOf(call("tools/call", { name }));
+      const text = (result["content"] as Array<Record<string, unknown>>)[0]!["text"] as string;
+      expect(text.split("\n"), name).toContain(line);
+    }
+  });
+
   it("gaps are actually served", () => {
     const result = resultOf(call("tools/call", { name: "get_skills_and_gaps" }));
     const content = result["content"] as Array<Record<string, unknown>>;

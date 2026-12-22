@@ -219,7 +219,7 @@ export function buildServerSpec(version: string): McpServerSpec {
           [
             "# Experience",
             "",
-            ...EXPERIENCE.map((e) => `- **${e.org}, ${e.role}** (${e.period}, ${e.where}). ${e.note}`),
+            ...EXPERIENCE.map((e) => `- **${e.org}, ${e.role}** (${e.where === undefined ? e.period : `${e.period}, ${e.where}`}). ${e.note}`),
             "",
             "# Education",
             "",
