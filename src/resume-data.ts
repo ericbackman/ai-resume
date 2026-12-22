@@ -417,7 +417,16 @@ export const BMO_WORK = {
     "This is agentic AI inside a regulated bank: every answer is graded, and a human analyst is the fallback when the agent fails.",
 };
 
-export const EXPERIENCE = [
+export interface ExperienceEntry {
+  org: string;
+  role: string;
+  period: string;
+  // Omitted when the location has not been confirmed.
+  where?: string;
+  note: string;
+}
+
+export const EXPERIENCE: ExperienceEntry[] = [
   {
     org: "BMO (Bank of Montreal)",
     role: "Senior Analyst, Market Risk (Data Scientist)",
@@ -445,6 +454,12 @@ export const EXPERIENCE = [
     period: "2018 to 2019",
     where: "Toronto",
     note: "15-month professional internship. Helped build an experimentation platform deploying C++ A/B tests to thermostats in the field, cutting the firmware release cycle to every 2 weeks.",
+  },
+  {
+    org: "TD (Toronto-Dominion Bank)",
+    role: "Summer Intern, EasyWeb",
+    period: "May to Aug 2016 and May to Aug 2017",
+    note: "Worked two summers on the product team for EasyWeb, the consumer web banking platform.",
   },
 ];
 
@@ -475,7 +490,7 @@ export const GAPS = [
   "His agent stack is Claude Code and MCP, not LangGraph or LangChain.",
   "He hasn't run Spark.",
   "He hasn't fine-tuned models; his work is orchestration, evaluation, and productionizing, not training.",
-  "Full-time industry tenure: 6 months backend at Smile CDR, 14 months data science at Ecobee, and BMO since Aug 2025, plus a 15-month Ecobee internship before those.",
+  "Full-time industry tenure: 6 months backend at Smile CDR, 14 months data science at Ecobee, and BMO since Aug 2025, plus a 15-month Ecobee internship and two summer internships at TD before those.",
 ];
 
 // The 7-track timeline. Dates are git first-commits (verified 2026-07-29;
