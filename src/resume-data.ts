@@ -480,6 +480,12 @@ export const EXPERIENCE: ExperienceEntry[] = [
     note: "Daily Python pipeline, web app and conversational AI agent for FRTB SA regulatory capital investigations. Cut analyst investigation time from 2 days to under 15 minutes, and the daily analytics run the trading desks depend on from 5.5 hours to 1.5 hours. Ask the get_bmo_work tool for detail.",
   },
   {
+    org: "Mathnasium",
+    role: "Mathematics Instructor",
+    period: "Nov 2024 to Jul 2025",
+    note: "Tutored students in grades 1 to 11.",
+  },
+  {
     org: "Ecobee",
     role: "Data Scientist",
     period: "May 2021 to Jul 2022",
@@ -534,7 +540,7 @@ export const GAPS = [
   "His cloud is GCP and Cloudflare, not AWS or Azure.",
   "His agent stack is Claude Code and MCP, not LangGraph or LangChain.",
   "He hasn't run Spark.",
-  "He hasn't fine-tuned models; his work is orchestration, evaluation, and productionizing, not training.",
+  "He hasn't fine-tuned large language models; his work with them is orchestration, evaluation, and productionizing.",
   "Full-time industry tenure: 6 months backend at Smile CDR, 14 months data science at Ecobee, and BMO since Aug 2025, plus a 15-month Ecobee internship and two summer internships at TD before those.",
 ];
 
